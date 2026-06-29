@@ -101,3 +101,7 @@
 ## GitHub Pages 배포 설정 (최초 1회)
 1. 레포 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 설정.
 2. `main`에 push하면 [`deploy-docs.yml`](.github/workflows/deploy-docs.yml)이 `mdbook build` 후 Pages에 배포합니다.
+
+## 유지보수 규칙
+이 repo의 구조 invariant와 작성 컨벤션은 [`CLAUDE.md`](CLAUDE.md)가 정본입니다.
+새 Day 추가·새 스터디 복제 절차도 거기에 있습니다.
