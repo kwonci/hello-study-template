@@ -1,0 +1,33 @@
+# Gateway + HTTPRoute: /foo → foo, /bar → bar
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: web-gw
+spec:
+  gatewayClassName: cilium
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web-route
+spec:
+  parentRefs:
+    - name: web-gw
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: /foo }
+      backendRefs:
+        - name: foo
+          port: 8080
+    - matches:
+        - path: { type: PathPrefix, value: /bar }
+      backendRefs:
+        - name: bar
+          port: 8080

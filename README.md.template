@@ -1,0 +1,84 @@
+# <스터디 제목>
+
+> 이 레포는 스터디 자료 템플릿(아웃라인 · 이론자료 · 실습자료)입니다. 이 문서 하나로 스터디
+> 전체 개요를 파악할 수 있어야 합니다. `<...>` 플레이스홀더를 실제 내용으로 교체하세요.
+
+- 📖 **이론자료(렌더링)**: https://<org>.github.io/<repo>/ (mdBook + GitHub Pages)
+- 🧪 **실습자료(코드)**: [`labs/`](labs/) — Day별 재연 가능한 README + 코드
+- 📁 **이론 소스**: [`src/`](src/) — mdBook 마크다운
+
+## 스터디 개요
+
+<스터디 주제와 목적을 2~3문장으로. 며칠에 걸쳐 무엇을 다루는지, 어떻게 진행하는지.>
+
+## 진행 방식
+
+- 매일 **이론자료**(Pages 사이트의 해당 Day)를 먼저 학습합니다.
+- 각 Day 문서 하단의 **▶ 실습** 링크를 따라 `labs/dayNN/README.md` 절차를 0부터 재연합니다.
+- 담당자는 해당 Day의 이론을 발표하고, 실습 데모를 시연합니다.
+
+## 일정 · 아웃라인 · 담당자
+
+| Day | 주제 | 핵심 키워드 | 이론자료 | 실습자료 | 담당자 |
+|-----|------|-------------|----------|----------|--------|
+| 1 | <주제> | <키워드> | [src/day01](src/day01/index.md) | [labs/day01](labs/day01/) | @TBD |
+| 2 | <주제> | <키워드> | [src/day02](src/day02/index.md) | [labs/day02](labs/day02/) | @TBD |
+| … | … | … | … | … | @TBD |
+
+> `@TBD`를 각자의 GitHub 핸들로 교체하세요.
+
+## 사전 준비물
+
+| 도구 | 권장 버전 | 용도 |
+|------|-----------|------|
+| <도구> | <버전> | <용도> |
+
+자세한 설치 절차는 [`labs/README.md`](labs/README.md)를 참고하세요.
+
+## 시작하기
+
+### 이론자료 보기
+- 온라인: 위 Pages URL
+- 로컬:
+  ```bash
+  cargo install mdbook        # 또는 릴리스 바이너리 다운로드
+  mdbook serve                # http://localhost:3000
+  ```
+
+### 실습 시작하기
+[`labs/README.md`](labs/README.md)의 사전 준비물 설치 후 [`labs/day01`](labs/day01/)부터 진행합니다.
+
+## 참고 자료
+
+- <공식 문서 / 핵심 개념 / 도구 링크>
+
+## 레포 구조
+
+```
+.
+├── README.md            # 스터디 전체 개요 (이 템플릿을 복제해 작성)
+├── README.md.template   # (이 파일) 새 스터디용 빈 템플릿
+├── book.toml            # mdBook 설정
+├── src/                 # 이론자료 (mdBook → Pages 렌더링)
+│   ├── SUMMARY.md       # mdBook 목차(빌드 필수 구조 파일)
+│   └── dayNN/           # 일차별 이론 (index.md + 세부 .md)
+├── labs/                # 실습자료 (재연 가능한 코드)
+│   ├── README.md        # 공통 실습 환경
+│   └── dayNN/           # 일차별 실습 (README + 코드)
+└── .github/workflows/
+    └── deploy-docs.yml  # mdbook build → GitHub Pages 배포
+```
+
+---
+
+## 새 스터디로 재사용하기 (이 파일을 따라 진행)
+
+1. 이 레포를 GitHub **Template**으로 설정하거나 그대로 복제합니다.
+2. `README.md.template`을 `README.md`로 복사하고 `<...>`·`@TBD`·`<org>/<repo>` 플레이스홀더를 채웁니다.
+3. `book.toml`의 `title`, `git-repository-url`을 새 주제로 교체합니다.
+4. `src/dayNN/`·`labs/dayNN/` 내용을 새 주제의 이론/실습으로 교체합니다.
+5. `src/SUMMARY.md`(목차)와 `README.md`의 일정 표를 새 Day 구성에 맞게 갱신합니다.
+
+## GitHub Pages 배포 설정 (최초 1회)
+1. 레포 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 설정.
+2. `main`에 push하면 `.github/workflows/deploy-docs.yml`이 `mdbook build` 후 Pages에 배포합니다.

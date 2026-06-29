@@ -1,0 +1,7 @@
+# mdBook 빌드 산출물
+/book
+
+# 실습용 임시 파일
+*.tmp
+kubeconfig
+.DS_Store

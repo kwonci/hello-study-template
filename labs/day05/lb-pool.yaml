@@ -1,0 +1,9 @@
+# LoadBalancer 서비스에 외부 IP를 줄 LB IPAM 풀.
+# CIDR은 kind docker 네트워크(172.18.0.0/16)와 겹치지 않는 범위에서 고른다.
+apiVersion: cilium.io/v2alpha1
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: study-pool
+spec:
+  blocks:
+    - cidr: "172.18.255.200/29"

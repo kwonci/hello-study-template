@@ -1,0 +1,48 @@
+# 경로 라우팅 데모용 백엔드 2개 (foo, bar)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: foo
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: foo } }
+  template:
+    metadata: { labels: { app: foo } }
+    spec:
+      containers:
+        - name: foo
+          image: hashicorp/http-echo:1.0
+          args: ["-text=this is FOO", "-listen=:8080"]
+          ports: [{ containerPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: foo
+spec:
+  selector: { app: foo }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bar
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: bar } }
+  template:
+    metadata: { labels: { app: bar } }
+    spec:
+      containers:
+        - name: bar
+          image: hashicorp/http-echo:1.0
+          args: ["-text=this is BAR", "-listen=:8080"]
+          ports: [{ containerPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bar
+spec:
+  selector: { app: bar }
+  ports: [{ port: 8080, targetPort: 8080 }]

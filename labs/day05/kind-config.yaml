@@ -1,0 +1,11 @@
+# kube-proxy 없이 Cilium이 서비스를 처리하도록 설정.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: cilium-kpr
+networking:
+  disableDefaultCNI: true
+  kubeProxyMode: none          # kube-proxy 제거 → Cilium kube-proxy replacement
+  podSubnet: "10.244.0.0/16"
+nodes:
+  - role: control-plane
+  - role: worker
